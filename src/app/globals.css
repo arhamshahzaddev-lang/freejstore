@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Freejstore design tokens
+   A neighbourhood souq translated to screen: sun-bleached plaster,
+   fired clay, saffron, date-palm green and a lot of hand-drawn warmth.
+------------------------------------------------------------------- */
+@theme {
+  --color-cream: #fbf5ea;
+  --color-cream-deep: #f5ead6;
+  --color-sand: #efe0c6;
+  --color-sand-deep: #e4cfae;
+
+  --color-clay: #c4562c;
+  --color-clay-deep: #a03f1c;
+  --color-clay-soft: #f0d3c6;
+
+  --color-saffron: #e9a93c;
+  --color-saffron-soft: #f8e3bd;
+
+  --color-palm: #3e6b52;
+  --color-palm-soft: #cfe0d3;
+
+  --color-teal: #2e7c7b;
+  --color-teal-soft: #cbe2e0;
+
+  --color-rose: #d98670;
+  --color-rose-soft: #f6dcd4;
+
+  --color-plum: #7c5a86;
+  --color-plum-soft: #e6d9ea;
+
+  --color-ink: #2b2118;
+  --color-ink-soft: #6f6152;
+  --color-ink-faint: #a2947f;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive;
+
+  --radius-blob: 62% 38% 46% 54% / 54% 46% 54% 46%;
+
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-spin-slow: spin 22s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variation-settings: "SOFT" 30, "WONK" 1;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  ::selection {
+    background-color: var(--color-saffron);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-clay);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* The arch — a mashrabiya / souq doorway silhouette used for every
+     hero, vendor portrait and category tile. It is the single strongest
+     shape signature in the whole storefront. */
+  .arch {
+    border-radius: 999px 999px 28px 28px;
+  }
+
+  .arch-soft {
+    border-radius: 140px 140px 24px 24px;
+  }
+
+  .blob {
+    border-radius: var(--radius-blob);
+  }
+
+  .hand-label {
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-clay);
+  }
+
+  /* Hand-drawn underline that sits behind a word, like a marker stroke. */
+  .marker {
+    background-image: linear-gradient(
+      to top,
+      var(--color-saffron) 0%,
+      var(--color-saffron) 34%,
+      transparent 34%
+    );
+    padding-inline: 0.1em;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: radial-gradient(
+      rgba(43, 33, 24, 0.16) 1px,
+      transparent 1px
+    );
+    background-size: 4px 4px;
+  }
+}
+
+@layer utilities {
+  .container-x {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
