@@ -102,7 +102,7 @@ export function ShopFilters({
           )}
         </p>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           {hasFilters && (
             <button
               type="button"

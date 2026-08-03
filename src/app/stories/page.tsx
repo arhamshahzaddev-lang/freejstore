@@ -25,7 +25,7 @@ export default function StoriesPage() {
 
       <section className="bg-cream py-16 lg:py-20">
         <div className="container-x">
-          <StoryCard story={lead} featured className="lg:grid lg:grid-cols-2 lg:gap-10" />
+          <StoryCard story={lead} featured />
 
           <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((story) => (

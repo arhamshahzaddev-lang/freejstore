@@ -261,9 +261,11 @@ export function SaduBand({
   // its intrinsic size, and the pattern id must differ per colour or the first
   // band in the document wins for every other one.
   const id = `sadu-band-${color.replace(/[^a-z0-9]/gi, "")}`;
+  // A wide viewBox keeps each woven triangle small once the band is stretched
+  // to full width — a short one would blow them up into bunting.
   return (
     <svg
-      viewBox="0 0 120 12"
+      viewBox="0 0 1200 12"
       preserveAspectRatio="none"
       aria-hidden="true"
       className={cx(base, "block w-full", className)}
@@ -274,7 +276,7 @@ export function SaduBand({
           <path d="M-6 12 0 0l0 12Z" fill={color} opacity="0.4" />
         </pattern>
       </defs>
-      <rect width="120" height="12" fill={`url(#${id})`} />
+      <rect width="1200" height="12" fill={`url(#${id})`} />
     </svg>
   );
 }

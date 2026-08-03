@@ -58,6 +58,23 @@ material culture.
   `aria-hidden`.
 - **Chunky borders and offset shadows.** 2px ink outlines with hard `0 6px 0` drops
   that collapse on `:active`, so buttons physically press.
+- **Tilted text ribbons.** `MarqueeRibbon` breaks the homepage with two parallel
+  scrolling bands. They carry the family names and their crafts rather than slogans,
+  so the decoration doubles as the roster.
+- **Blobs as counterpoint.** The arch does the heavy lifting; the organic `.blob` mask
+  is reserved for the workshops section so the page has one soft, non-architectural
+  shape to play against.
+
+### On the reference
+
+The brief named an arts-and-crafts theme as the visual reference. That site — and
+every general web host — is blocked by this environment's network policy, so nothing
+was scraped or copied. What is reproduced is the *vocabulary*: dense hand-drawn SVG
+decoration, tilted scrolling ribbons, rotated sticker badges, a rotating circular seal,
+soft-tile backgrounds behind products, strong section-colour alternation, and craft
+workshop and community-gallery sections. Every one of those is re-expressed in
+Freejstore's own material language — a souq arch instead of a craft-fair blob, Sadu
+triangles instead of confetti, a date palm instead of a houseplant.
 
 ### Procedural artwork instead of photography
 
@@ -87,9 +104,11 @@ src/
   components/
     CraftArt.tsx             procedural artwork
     Doodles.tsx              hand-drawn decorative SVG
+    MarqueeRibbon.tsx        tilted scrolling family-name bands
     CartProvider.tsx         basket state, grouped by vendor
     home/                    homepage sections
-  data/                      catalogue: types, categories, vendors, products, stories
+  data/                      catalogue: types, categories, vendors,
+                             products, stories, workshops
   lib/
     catalog.ts               the read layer — every page goes through this
     format.ts                currency, dates, lead-time phrasing, palette classes
@@ -110,6 +129,22 @@ Vendors are the primary entity, not a tag on a product.
 - `leadTimeDays` is rendered through `formatLeadTime()` on the card, the product page,
   the drawer and the cart, so a made-to-order wait is never discoverable only at
   checkout.
+
+## Room for the family, not just the listings
+
+The brief asked for storytelling and family participation rather than a product feed,
+so three surfaces exist purely for that:
+
+- **Stories** — a full content type with its own index and article pages, cross-linked
+  both ways with the shops. Vendor pages surface their own family's stories.
+- **Workshops** (`src/data/workshops.ts`) — the families teach as well as sell, which
+  is how these crafts survived. Each session is hosted by a named vendor and links back
+  to their shop.
+- **#MadeInTheFreej** — a community wall for what the families are making and what
+  turned up in customers' houses afterwards.
+
+Plus the *meet the family* Q&A on every vendor page, and a seller application whose
+main field is "tell us one true thing about your craft" rather than a product count.
 
 ## Replacing the static catalogue
 

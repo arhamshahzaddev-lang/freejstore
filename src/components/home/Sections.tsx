@@ -26,6 +26,7 @@ import {
 } from "@/lib/catalog";
 import { formatLeadTime, formatPrice } from "@/lib/format";
 import { vendorBySlug } from "@/data/vendors";
+import { workshops } from "@/data/workshops";
 
 /* ------------------------------------------------------------ Categories */
 
@@ -522,6 +523,148 @@ export function SellCta() {
             </div>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------- Workshops */
+
+export function Workshops() {
+  return (
+    <section className="relative overflow-hidden bg-cream py-20 lg:py-24">
+      <Spiral className="absolute left-[5%] top-14 h-14 w-14 text-plum opacity-50" />
+      <Sparkle className="absolute right-[7%] bottom-20 h-9 w-9 text-clay" />
+
+      <div className="container-x relative">
+        <SectionHeading
+          eyebrow="come and make something"
+          title="Learn the craft from the family"
+          intro="The families teach as well as sell — it is how these crafts survived long enough to be sold at all. Small groups, in their own workshops."
+          action={
+            <ButtonLink href="/vendors" variant="outline">
+              All families
+            </ButtonLink>
+          }
+        />
+
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          {workshops.map((workshop) => (
+            <article
+              key={workshop.slug}
+              className="group relative flex flex-col rounded-[2rem] border-2 border-ink bg-cream-deep p-6 transition-transform duration-300 hover:-translate-y-1.5"
+            >
+              <div className="flex items-start gap-5">
+                {/* Blob mask — the organic counterpoint to the site's arches. */}
+                <div className="h-24 w-24 shrink-0 overflow-hidden blob border-2 border-ink">
+                  <CraftArt
+                    motif={workshop.motif}
+                    palette={workshop.palette}
+                    seed={workshop.slug}
+                  />
+                </div>
+                <div>
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ink-faint">
+                    {workshop.where} · {workshop.duration}
+                  </p>
+                  <h3 className="mt-1.5 text-xl leading-snug">
+                    {workshop.title}
+                  </h3>
+                  <p className="hand-label mt-1 text-lg">
+                    with {workshop.host}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-5 flex-1 text-sm leading-relaxed text-ink-soft">
+                {workshop.blurb}
+              </p>
+
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t-2 border-dashed border-sand-deep pt-5 text-xs">
+                <div>
+                  <dt className="font-bold uppercase tracking-[0.14em] text-ink-faint">
+                    Seats
+                  </dt>
+                  <dd className="mt-0.5 font-semibold">{workshop.seats} max</dd>
+                </div>
+                <div>
+                  <dt className="font-bold uppercase tracking-[0.14em] text-ink-faint">
+                    Ages
+                  </dt>
+                  <dd className="mt-0.5 font-semibold">{workshop.ages}</dd>
+                </div>
+              </dl>
+
+              <div className="mt-5 flex items-center justify-between">
+                <span className="font-[family-name:var(--font-display)] text-2xl font-semibold">
+                  {formatPrice(workshop.price)}
+                </span>
+                <Link
+                  href={`/vendors/${workshop.vendorSlug}`}
+                  className="text-xs font-bold uppercase tracking-[0.14em] text-clay underline decoration-2 underline-offset-4 after:absolute after:inset-0"
+                >
+                  Meet the host
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ------------------------------------------------------ Community gallery */
+
+const communityPosts = [
+  { handle: "@umm_khalid_rak", motif: "pottery" as const, palette: "teal" as const },
+  { handle: "@thesaduhouse", motif: "weave" as const, palette: "clay" as const },
+  { handle: "@liwa.dates", motif: "grain" as const, palette: "saffron" as const },
+  { handle: "@fatima.talli", motif: "bloom" as const, palette: "rose" as const },
+  { handle: "@bilal.oud", motif: "lantern" as const, palette: "plum" as const },
+  { handle: "@amal.makes", motif: "star" as const, palette: "palm" as const },
+];
+
+export function CommunityGallery() {
+  return (
+    <section className="relative overflow-hidden bg-sand py-20 lg:py-24">
+      <SaduBand className="absolute inset-x-0 top-0 h-3" color="#c4562c" />
+      <Squiggle className="absolute right-[8%] top-16 h-8 w-40 text-teal opacity-60" />
+
+      <div className="container-x relative">
+        <SectionHeading
+          align="center"
+          eyebrow="tag us and we will share it"
+          title={
+            <>
+              <span className="marker">#MadeInTheFreej</span>
+            </>
+          }
+          intro="What the families are making this week, and what turned up in your houses afterwards."
+        />
+
+        <ul className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {communityPosts.map((post, index) => (
+            <li key={post.handle}>
+              <a
+                href="#"
+                className="group relative block overflow-hidden rounded-[1.25rem] border-2 border-ink bg-cream"
+                style={{ rotate: `${index % 2 === 0 ? -1.5 : 1.5}deg` }}
+              >
+                <div className="aspect-square w-full transition-transform duration-500 group-hover:scale-110">
+                  <CraftArt
+                    motif={post.motif}
+                    palette={post.palette}
+                    seed={post.handle}
+                  />
+                </div>
+                <span className="absolute inset-x-0 bottom-0 bg-ink/80 px-2 py-1.5 text-center text-[0.6rem] font-bold uppercase tracking-[0.1em] text-cream opacity-0 transition-opacity group-hover:opacity-100">
+                  {post.handle}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
